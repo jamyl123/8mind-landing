@@ -1,5 +1,15 @@
 # CLAUDE.md — 8mind.co Landing Page
 
+## Deployment
+- **Repo:** https://github.com/jamyl123/8mind-landing (public, branch `main`)
+- **Hosting:** GitHub Pages (deploy from `main` root). Live & building correctly.
+- **Custom domain:** 8-mind.com (set via `CNAME` file in repo root). Registrar/DNS: **Genious Communications SARL** (Morocco).
+- **DNS required at registrar** — apex A records for `@` pointing to GitHub Pages:
+  `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  (optionally `www` as CNAME → `jamyl123.github.io`). Until set, the github.io URL 301-redirects to 8-mind.com (which won't resolve yet).
+- **To publish updates:** `git add -A && git commit && git push` from this folder; Pages rebuilds automatically in ~1 min. Remember to bump the `?v=N` cache-busters on CSS/JS edits.
+- After DNS resolves, GitHub auto-issues HTTPS; then enable "Enforce HTTPS" (Settings → Pages, or `gh api repos/jamyl123/8mind-landing/pages -X PUT -F https_enforced=true`).
+
 ## Project Overview
 Landing page for **8mind.co** — Jamyl Mamri's AI leadership brand (founded 2022, Rabat/Paris). Positioning: "AI Augmented Leaders" — masterclasses IA, coaching exécutif, conseil & stratégie for executives.
 
